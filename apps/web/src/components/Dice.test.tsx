@@ -9,11 +9,11 @@ describe('Dice Component', () => {
     expect(screen.getByText('5')).toBeInTheDocument();
   });
 
-  it('renders rolling animation when isRolling is true', () => {
+  it('renders all faces of the dice correctly', () => {
     render(<Dice value={5} isRolling={true} onRoll={() => {}} />);
-    // When rolling, multiple '?' faces are rendered
-    const faces = screen.getAllByText('?');
-    expect(faces.length).toBeGreaterThan(0);
+    // When rolling or resting, all faces from 1 to 6 are in the DOM
+    expect(screen.getByText('1')).toBeInTheDocument();
+    expect(screen.getByText('6')).toBeInTheDocument();
   });
 
   it('calls onRoll when clicked', () => {
