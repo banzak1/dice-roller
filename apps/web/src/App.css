@@ -26,9 +26,25 @@ body {
 .dice-container {
   cursor: pointer;
   perspective: 1000px;
+  width: 150px;
+  height: 150px;
+  outline: none; /* Focus handled by ring */
 }
 
-.dice {
+.dice-container:focus-visible .cube {
+  box-shadow: 0 0 0 4px #c084fc;
+  border-radius: 20px;
+}
+
+.cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.face {
+  position: absolute;
   width: 150px;
   height: 150px;
   background: white;
@@ -39,14 +55,17 @@ body {
   font-size: 5rem;
   font-weight: bold;
   color: #333;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 -5px 15px rgba(0,0,0,0.2);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2), inset 0 0 20px rgba(0,0,0,0.1);
   user-select: none;
+  /* Not hiding backface to allow 3d perception */
 }
 
-.rolling-face {
-  background: #f0f0f0;
-  color: #888;
-}
+.front  { transform: rotateY(0deg) translateZ(75px); }
+.back   { transform: rotateY(180deg) translateZ(75px); }
+.right  { transform: rotateY(90deg) translateZ(75px); }
+.left   { transform: rotateY(-90deg) translateZ(75px); }
+.top    { transform: rotateX(90deg) translateZ(75px); }
+.bottom { transform: rotateX(-90deg) translateZ(75px); }
 
 .instructions p {
   font-size: 1.2rem;
